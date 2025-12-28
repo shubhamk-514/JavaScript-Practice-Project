@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket game</title>
+</head>
+
+<link rel="stylesheet" href="style.css">
+<body>
+
+    <h1>Bat Ball Stump game</h1>
+
+    <script>
+    let scoreStr = localStorage.getItem('Score');
+    // let score;
+    // if(scoreStr!==undefined){
+    //     score=JSON.parse(scoreStr);
+    // }else{
+    // score= {
+    //     win:0,
+    //     lost:0,
+    //     tie:0,
+    // }
+    // }
+    let score;
+    resetScore(scoreStr);
+    function resetScore(scoreStr){
+      //  truthy ,falsy use kar lo yaha
+        score =scoreStr? JSON.parse(scoreStr) : {
+            win: 0,
+            lost: 0,
+            tie: 0,
+        };
+
+        score.displayScore = function () {
+            return ` Score : won: ${score.win}, lost: ${score.lost}, tie: ${score.tie}`;
+        };
+        // showResult();
+    }
+
+        // GLOBAL VARIABLES SO VS CODE DOESN’T SHOW ERROR
+        let randomNumber;
+        let computerChoice;
+        let resultMsg;
+
+        function generateComputerChoice() {
+            randomNumber = Math.random() * 3;
+            if (randomNumber <= 1) {
+                return 'Bat';
+            } else if (randomNumber <= 2) {
+                return 'Ball';
+            } else {
+                return 'Stump';
+            }
+        }
+
+        function getresult(usermove, computermove) {
+            if (usermove === 'Bat') {
+                if (computermove === 'Ball') {
+                    score.win++;
+                    return 'user won.';
+                } else if (computermove === 'Bat') {
+                    score.tie++;
+                    return 'it is a tie.';
+                } else {
+                    score.lost++;
+                    return 'computer has won.';
+                }
+            } else if (usermove === 'Ball') {
+                if (computermove === 'Ball') {
+                    score.tie++;
+                    return 'it is a tie.';
+                } else if (computermove === 'Bat') {
+                    score.lost++;
+                    return 'computer has won.';
+                } else {
+                    score.win++;
+                    return 'user won.';
+                }
+            } else {
+                if (computermove === 'Stump') {
+                    score.tie++;
+                    return 'it is a tie.';
+                } else if (computermove === 'Bat') {
+                    score.win++;
+                    return 'user won.';
+                } else {
+                    score.lost++;
+                    return 'computer won.';
+                }
+            }
+        }
+
+        function showResult(usermove, computermove, result) {
+
+            localStorage.setItem('Score',JSON.stringify(score));
+
+            document.querySelector('#user-move').innerText =
+            usermove!==undefined?
+            `You chosen ${usermove}` : '' ;
+            document.querySelector('#computer-move').innerText = 
+            computermove !== undefined ?
+            ` Computer choice is  ${computermove}`: '';
+            document.querySelector('#result').innerText = result || '';
+            document.querySelector('#score').innerText = score.displayScore();
+
+        }
+
+
+    </script>
+
+
+    <!-- BAT BUTTON -->
+    <button class="choice-button" onclick="
+    computerChoice = generateComputerChoice();
+    resultMsg = getresult('Bat',computerChoice);
+    showResult('Bat',computerChoice,resultMsg);
+    ">
+    <img src="data:image/jpeg;base64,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" alt="Bat" class="choice-image">
+     </button>
+
+
+
+    <!-- BALL BUTTON -->
+    <button class="choice-button" onclick="
+    computerChoice = generateComputerChoice();
+    resultMsg = getresult('Ball', computerChoice);
+    showResult('Ball',computerChoice,resultMsg);
+    ">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZVjdAdULr_xK5SROyIxXtEiy5mMW0VoCIQw&s" alt="Ball" class ="choice-image">    
+</button>
+
+
+
+    <!-- STUMP BUTTON -->
+    <button class="choice-button" onclick="
+    computerChoice = generateComputerChoice();
+    resultMsg = getresult('Stump', computerChoice);
+    showResult('Stump',computerChoice,resultMsg);
+    ">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNIzdCVMKfNEmzN5z7Vaw11e6XEYlng0dOZQ&s" alt="Ball" class="choice-image">
+</button>
+
+    <h3 id="user-move"></h3>
+    <h3 id="computer-move"></h3>
+    <h3 id="result"></h3>
+    <h3 id="score"></h3>
+
+
+
+        <button onclick="
+            localStorage.clear()
+        resetScore();
+         showResult();
+
+            "> Reset</button>
+</body>
+
+</html>

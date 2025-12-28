@@ -1,0 +1,180 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket game</title>
+</head>
+<style>
+    body{
+        text-align: center;
+    }
+</style>
+<body>
+    
+    <h1> Bat Ball Stump game</h1>
+    <button onclick="
+    let randomNUmber=Math.random()*3;
+    let computerChoice;
+    if(randomNUmber>0&&randomNUmber<=1){
+         computerChoice='Bat';
+        // console.log('computer choice is Bat');
+    }else if(randomNUmber>1&&randomNUmber<=2){
+         computerChoice='Ball';
+        // console.log('computer choice is Ball');
+    }else{
+        computerChoice='Stump';
+        // console.log('computer choice is Stump');
+    }
+      const computerChoiseMSg = `computer choise is ${computerChoice}`;
+      let resultMsg;
+      if(computerChoice==='Ball'){
+       resultMsg='user won.';
+       }else if (computerChoice==='Bat'){
+        resultMsg='it is a tie.';
+        }else if (computerChoice==='Stump'){
+        resultMsg='computer has won.';
+        } 
+         alert(`you have chosen Bat.  ${computerChoiseMSg}  and ${resultMsg}`);
+               " >Bat</button>
+
+
+
+    <button onclick="
+      let  randomNUmber=Math.random()*3;
+     computerChoice;
+    if(randomNUmber>0&&randomNUmber<=1){
+         computerChoice='Bat';
+        // console.log('computer choice is Bat');
+    }else if(randomNUmber>1&&randomNUmber<=2){
+         computerChoice='Ball';
+        // console.log('computer choice is Ball');
+    }else{
+        computerChoice='Stump';
+        // console.log('computer choice is Stump');
+    }
+       resultMsg;
+      if(computerChoice==='Ball'){
+       resultMsg='it is a tie.';
+       }else if (computerChoice==='Bat'){
+        resultMsg='computer has won.';
+        }else if (computerChoice==='Stump'){
+        resultMsg='user won.';
+        } 
+     alert(`you have chosen Ball. computer choise is ${computerChoice}  and ${resultMsg}`);
+               ">Ball</button>
+
+
+    <button >Stump</button>
+
+
+    <script>
+
+    </script>
+</body>
+</html> -->
+ 
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket game</title>
+</head>
+<style>
+    body {
+        text-align: center;
+    }
+</style>
+
+<body>
+
+    <h1>Bat Ball Stump game</h1>
+
+    <script>
+        // GLOBAL VARIABLES SO VS CODE DOESN’T SHOW ERROR
+        let randomNumber;
+        let computerChoice;
+        let resultMsg;
+    </script>
+
+
+    <!-- BAT BUTTON -->
+    <button onclick="
+    randomNumber = Math.random()*3;
+
+    if(randomNumber <= 1){
+        computerChoice = 'Bat';
+    } else if(randomNumber <= 2){
+        computerChoice = 'Ball';
+    } else {
+        computerChoice = 'Stump';
+    }
+
+    if(computerChoice === 'Ball'){
+        resultMsg = 'user won.';
+    } else if(computerChoice === 'Bat'){
+        resultMsg = 'it is a tie.';
+    } else {
+        resultMsg = 'computer has won.';
+    }
+
+    alert(`You chose Bat. Computer chose ${computerChoice}. ${resultMsg}`);
+    ">Bat</button>
+
+
+
+    <!-- BALL BUTTON -->
+    <button onclick="
+    randomNumber = Math.random()*3;
+
+    if(randomNumber <= 1){
+        computerChoice = 'Bat';
+    } else if(randomNumber <= 2){
+        computerChoice = 'Ball';
+    } else {
+        computerChoice = 'Stump';
+    }
+
+    if(computerChoice === 'Ball'){
+        resultMsg = 'it is a tie.';
+    } else if(computerChoice === 'Bat'){
+        resultMsg = 'computer has won.';
+    } else {
+        resultMsg = 'user won.';
+    }
+
+    alert(`You chose Ball. Computer chose ${computerChoice}. ${resultMsg}`);
+    ">Ball</button>
+
+
+
+    <!-- STUMP BUTTON -->
+    <button onclick="
+    randomNumber = Math.random()*3;
+
+    if(randomNumber <= 1){
+        computerChoice = 'Bat';
+    } else if(randomNumber <= 2){
+        computerChoice = 'Ball';
+    } else {
+        computerChoice = 'Stump';
+    }
+
+    if(computerChoice === 'Stump'){
+        resultMsg = 'it is a tie.';
+    } else if(computerChoice === 'Bat'){
+        resultMsg = 'user won.';
+    } else {
+        resultMsg = 'computer won.';
+    }
+
+    alert(`You chose Stump. Computer chose ${computerChoice}. ${resultMsg}`);
+    ">Stump</button>
+
+
+</body>
+
+</html>

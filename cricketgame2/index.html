@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket game</title>
+</head>
+<style>
+    body {
+        text-align: center;
+    }
+</style>
+
+<body>
+
+    <h1>Bat Ball Stump game</h1>
+
+    <script>
+        // GLOBAL VARIABLES SO VS CODE DOESN’T SHOW ERROR
+        let randomNumber;
+        let computerChoice;
+        let resultMsg;
+
+        function generateComputerChoice(){
+             randomNumber = Math.random() * 3;
+            if (randomNumber <= 1) {
+                return 'Bat';
+            } else if (randomNumber <= 2) {
+                return 'Ball';
+            } else {
+                 return 'Stump';
+            }
+        }
+       
+        function getresult(usermove,computermove){
+           if(usermove==='Bat'){
+                if (computermove === 'Ball') {
+                    return'user won.';
+                } else if (computermove === 'Bat') {
+                   return 'it is a tie.';
+                } else {
+                    return 'computer has won.';
+                }
+           }else if(usermove==='Ball'){
+                if (computermove === 'Ball') {
+               return 'it is a tie.';
+               } else if (computermove === 'Bat') {
+                  return 'computer has won.';
+               } else {
+                   return 'user won.';
+               }
+           }else{
+                 if (computermove === 'Stump') {
+                   return'it is a tie.';
+               } else if (computermove === 'Bat') {
+                   resultMsg = 'user won.';
+               } else {
+                   return 'computer won.';
+               }
+           }
+        }
+
+         function showResult(usermove, computermove, result) {
+                alert(`You chosen ${usermove}. Computer choice is  ${computermove} . and ${result}`);
+            }
+
+
+    </script>
+
+
+    <!-- BAT BUTTON -->
+    <button onclick="
+    computerChoice = generateComputerChoice();
+     resultMsg = getresult('Bat',computerChoice);
+    showResult('Bat',computerChoice,resultMsg);
+    ">Bat</button>
+
+
+
+    <!-- BALL BUTTON -->
+    <button onclick="
+     computerChoice = generateComputerChoice();
+    resultMsg = getresult('Ball', computerChoice);
+    showResult('Ball',computerChoice,resultMsg);
+    ">Ball</button>
+
+
+
+    <!-- STUMP BUTTON -->
+    <button onclick="
+     computerChoice = generateComputerChoice();
+    resultMsg = getresult('Stump', computerChoice);
+    showResult('Stump',computerChoice,resultMsg);
+    ">Stump</button>
+
+
+</body>
+
+</html>

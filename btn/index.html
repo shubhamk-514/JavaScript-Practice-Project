@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+.btn{
+    font-size: 15px;
+    height: 20px;
+    width: 80px;
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 4px;
+}
+
+.js-size-double{
+    font-size: 30x;
+    height: 40px;
+    width: 160px;
+}
+
+</style>
+<body>
+    
+<button class="btn" onclick="
+   setTimeout( doubleSize,2000);
+    ">subscribe</button>
+
+
+
+    <script>
+ function doubleSize(){
+ let buttonElement = document.querySelector('.btn');
+buttonElement.classList.add('js-size-double');
+}
+
+
+    </script>
+</body>
+</html>
